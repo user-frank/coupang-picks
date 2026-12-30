@@ -1,12 +1,13 @@
 {
   "site_title": "酷澎好物分享",
   "updated_at": "2026-12-31",
+  "visit_count_base": 150,
   "global_promo": {
     "active": true,
-    "title": "當期全站通用優惠碼",
+    "title": "限定商品折價券",
     "code": "2S6M4F9W7C",
     "discount_text": "現折 NT$20",
-    "note": "全站適用（實際折扣門檻與使用期限依酷澎結帳頁面為準）"
+    "note": "僅限指定／限定商品適用（實際適用範圍、折扣門檻與使用期限依酷澎結帳頁面為準）"
   },
   "disclosure": "本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。",
   "side_mascots": [

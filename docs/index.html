@@ -979,8 +979,9 @@
       <div class="meta-bar">
         <span id="resultCount">載入商品中...</span>
         <div class="meta-right">
-          <span id="vercount_container_page_pv" class="visit-pill" style="display:none;">
-            👀 累積瀏覽 <strong id="vercount_value_page_pv">--</strong> 次
+          <span id="visitPill" class="visit-pill">
+            👀 累積瀏覽 <strong id="displayVisitCount">150</strong> 次
+            <span hidden aria-hidden="true"><span id="vercount_value_page_pv">0</span></span>
           </span>
           <span id="updatedAt"></span>
         </div>
@@ -1013,12 +1014,13 @@
     const FALLBACK_DATA = {
       site_title: "酷澎好物分享",
       updated_at: "2026-12-31",
+      visit_count_base: 150,
       global_promo: {
         active: true,
-        title: "當期全站通用優惠碼",
+        title: "限定商品折價券",
         code: "2S6M4F9W7C",
         discount_text: "現折 NT$20",
-        note: "全站適用（實際折扣門檻與使用期限依酷澎結帳頁面為準）"
+        note: "僅限指定／限定商品適用（實際適用範圍、折扣門檻與使用期限依酷澎結帳頁面為準）"
       },
       disclosure: "本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。",
       side_mascots: [
@@ -1083,10 +1085,13 @@
     let allItems = [];
     let allStickers = [];
     let allMascots = [];
+    let visitCountBase = 150;
     let toastTimer = null;
 
     const desktopMediaQuery = window.matchMedia("(min-width: 1160px)");
 
+    const displayVisitCountEl = document.getElementById("displayVisitCount");
+    const rawVisitCountEl = document.getElementById("vercount_value_page_pv");
     const leftMascotsEl = document.getElementById("leftMascots");
     const rightMascotsEl = document.getElementById("rightMascots");
     const tabShopBtn = document.getElementById("tabShopBtn");
@@ -1216,7 +1221,7 @@
         return;
       }
 
-      const title = escapeHtml(globalPromo.title || "當期全站通用優惠碼");
+      const title = escapeHtml(globalPromo.title || "限定商品折價券");
       const code = escapeHtml(globalPromo.code.trim());
       const discount = escapeHtml(globalPromo.discount_text || "");
       const note = escapeHtml(globalPromo.note || "");
@@ -1407,6 +1412,23 @@
       allItems = Array.isArray(data.items) ? data.items : [];
       allStickers = Array.isArray(data.stickers) ? data.stickers : [];
       allMascots = Array.isArray(data.side_mascots) ? data.side_mascots : [];
+      visitCountBase = Number.isFinite(Number(data.visit_count_base)) ? Number(data.visit_count_base) : 150;
+
+      const updateVisitDisplay = () => {
+        const rawNum = parseInt((rawVisitCountEl && rawVisitCountEl.textContent) || "0", 10);
+        const safeRaw = Number.isFinite(rawNum) && rawNum > 0 ? rawNum : 0;
+        if (displayVisitCountEl) {
+          displayVisitCountEl.textContent = (visitCountBase + safeRaw).toLocaleString("zh-TW");
+        }
+      };
+      updateVisitDisplay();
+      if (rawVisitCountEl && typeof MutationObserver !== "undefined") {
+        new MutationObserver(updateVisitDisplay).observe(rawVisitCountEl, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
+      }
 
       renderGlobalPromo(data.global_promo);
       renderSideMascots();
