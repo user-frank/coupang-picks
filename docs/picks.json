@@ -1,0 +1,42 @@
+{
+  "site_title": "酷澎好物分享",
+  "updated_at": "2026-12-30",
+  "global_promo": {
+    "active": true,
+    "title": "當期全站通用優惠碼",
+    "code": "2S6M4F9W7C",
+    "discount_text": "現折 NT$20",
+    "note": "全站適用（實際折扣門檻與使用期限依酷澎結帳頁面為準）"
+  },
+  "disclosure": "本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。",
+  "items": [
+    {
+      "id": "01",
+      "display_id": "#01",
+      "name": "義美小泡芙 厚奶茶口味（57g x 6包組）",
+      "subtitle": "NT$204（平均一包 NT$34）｜奶蛋素",
+      "image": "./images/01.jpg",
+      "affiliate_url": "https://coupa.ng/csiKI5",
+      "secondary_label": "看其他口味",
+      "secondary_url": "https://coupa.ng/csiQj4",
+      "promo_code": "",
+      "promo_discount": "",
+      "promo_scope": "",
+      "tags": ["零食", "泡芙", "厚奶茶", "奶蛋素", "追劇", "6包組"]
+    },
+    {
+      "id": "02",
+      "display_id": "#02",
+      "name": "春風 抽取衛生紙 雙層 100張 10包 2袋",
+      "subtitle": "雙層 100 張｜10 包 × 2 袋｜家庭囤貨首選",
+      "image": "./images/02.jpg",
+      "affiliate_url": "https://coupa.ng/cslmEh",
+      "secondary_label": "衛生紙搜尋",
+      "secondary_url": "https://coupa.ng/cslmMs",
+      "promo_code": "",
+      "promo_discount": "",
+      "promo_scope": "",
+      "tags": ["衛生紙", "春風", "日用品", "家庭囤貨", "20包", "雙層"]
+    }
+  ]
+}

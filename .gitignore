@@ -1,0 +1,9 @@
+# Google OAuth 機密憑證（絕對不要上傳到 GitHub！）
+client_secret.json
+token.pickle
+
+# 影音大檔與快取（GitHub Pages 僅需 docs/）
+*.mp4
+*.mp3
+__pycache__/
+*.pyc

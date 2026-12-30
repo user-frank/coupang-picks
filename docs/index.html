@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>酷澎好物分享</title>
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #656d76;
+      --border: #eae4dc;
+      --primary: #e53935;
+      --primary-hover: #c62828;
+      --accent-bg: #fff8e1;
+      --accent-border: #ffd54f;
+      --accent-text: #7a4500;
+      --badge-bg: #1f2328;
+      --badge-text: #ffd54f;
+      --radius: 16px;
+      --shadow: 0 6px 20px rgba(31, 35, 40, 0.06);
+      --shadow-hover: 0 12px 28px rgba(31, 35, 40, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #fff4e6 0%, #ffffff 55%, #ffecec 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px 22px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .title-row {
+      text-align: center;
+    }
+
+    .site-title {
+      font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #1f2328;
+    }
+
+    .site-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* 頂部全站通用優惠碼橫幅卡片 */
+    .global-promo-wrap {
+      width: 100%;
+      max-width: 680px;
+      display: none;
+    }
+
+    .global-promo-wrap.visible {
+      display: block;
+    }
+
+    .global-promo-card {
+      background: linear-gradient(135deg, #fff9e6 0%, #fff1cc 100%);
+      border: 1.5px solid #ffca28;
+      border-radius: 16px;
+      padding: 12px 16px;
+      box-shadow: 0 6px 18px rgba(230, 126, 34, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .global-promo-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .global-promo-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .global-promo-tag {
+      background: #e53935;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .global-promo-discount {
+      background: #ffffff;
+      border: 1px solid #ffb74d;
+      color: #bf360c;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+
+    .global-promo-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .global-promo-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #b71c1c;
+      letter-spacing: 0.06em;
+      background: #ffffff;
+      padding: 5px 12px;
+      border-radius: 9px;
+      border: 1.5px dashed #ef9a9a;
+    }
+
+    .global-copy-btn {
+      border: none;
+      background: #1f2328;
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .global-copy-btn:hover {
+      background: #3a4149;
+    }
+
+    .global-copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .global-copy-btn.copied {
+      background: #1b8a3e;
+    }
+
+    .global-promo-note {
+      font-size: 0.76rem;
+      color: #7a4f12;
+      line-height: 1.4;
+    }
+
+    @media (max-width: 520px) {
+      .global-promo-card {
+        padding: 11px 12px;
+      }
+      .global-promo-right {
+        width: 100%;
+        justify-content: space-between;
+        margin-left: 0;
+      }
+      .global-promo-code {
+        font-size: 0.98rem;
+      }
+    }
+
+    .search-wrap {
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 44px 11px 44px;
+      border-radius: 999px;
+      border: 1.5px solid #dfd7cc;
+      background: #ffffff;
+      font-size: 0.96rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8c857b;
+      pointer-events: none;
+      font-size: 0.98rem;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #ece7df;
+      color: #555;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding: 0 2px;
+    }
+
+    /* 手機 2 欄 / 平板 3 欄 / 桌機 4 欄 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .main {
+        padding: 24px 20px 56px;
+      }
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .thumb-wrap {
+      position: relative;
+      display: block;
+      aspect-ratio: 4 / 3;
+      background: #ffffff;
+      overflow: hidden;
+      border-bottom: 1px solid #f2ede6;
+    }
+
+    .thumb-link {
+      display: block;
+      width: 100%;
+      height: 100%;
+      text-decoration: none;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      transition: transform 0.28s ease;
+      display: block;
+    }
+
+    .thumb-link:hover .thumb-img {
+      transform: scale(1.05);
+    }
+
+    .num-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    @media (min-width: 680px) {
+      .card-body {
+        padding: 14px 16px 16px;
+        gap: 10px;
+      }
+    }
+
+    .product-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    @media (min-width: 680px) {
+      .product-name {
+        font-size: 1rem;
+      }
+    }
+
+    .product-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+
+    /* 僅當單一商品特別標註品項／類別專屬優惠碼時顯示 */
+    .promo-box {
+      background: var(--accent-bg);
+      border: 1px dashed var(--accent-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .promo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .promo-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    .promo-discount {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #ffecb3;
+      color: #8d4b00;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .promo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .promo-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #c62828;
+      letter-spacing: 0.04em;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: #1f2328;
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+    }
+
+    .copy-btn:hover {
+      background: #3a4149;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .copy-btn.copied {
+      background: #1b8a3e;
+    }
+
+    .actions {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 10px;
+      transition: background 0.18s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: #f5f1eb;
+      color: #3c3a37;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 10px;
+      border-radius: 9px;
+      transition: background 0.18s;
+    }
+
+    .btn-secondary:hover {
+      background: #eae3d8;
+    }
+
+    .btn-disabled {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #f0ece6;
+      color: #8f8880;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 10px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 16px;
+      color: var(--muted);
+      background: #ffffff;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .footer {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(31, 35, 40, 0.94);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <div class="title-row">
+        <h1 class="site-title">酷澎好物分享</h1>
+        <p class="site-subtitle">輸入編號（如 01、02）或商品關鍵字，快速找到酷澎直達連結</p>
+      </div>
+
+      <!-- 頂部全站通用優惠碼橫幅（由 picks.json 頂層 global_promo 動態渲染） -->
+      <div id="globalPromoWrap" class="global-promo-wrap" aria-live="polite"></div>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="搜尋編號（如 01、02）、商品名稱或關鍵字..."
+          autocomplete="off"
+        />
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="清除搜尋">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="meta-bar">
+      <span id="resultCount">載入商品中...</span>
+      <span id="updatedAt"></span>
+    </div>
+    <section id="productGrid" class="grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner" id="disclosureText">
+      本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // 本地直接雙擊 file:// 預覽時的備援資料；部署到 GitHub Pages 時會即時讀取 ./picks.json
+    const FALLBACK_DATA = {
+      site_title: "酷澎好物分享",
+      updated_at: "2026-12-30",
+      global_promo: {
+        active: true,
+        title: "當期全站通用優惠碼",
+        code: "2S6M4F9W7C",
+        discount_text: "現折 NT$20",
+        note: "全站適用（實際折扣門檻與使用期限依酷澎結帳頁面為準）"
+      },
+      disclosure: "本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。",
+      items: [
+        {
+          id: "01",
+          display_id: "#01",
+          name: "義美小泡芙 厚奶茶口味（57g x 6包組）",
+          subtitle: "NT$204（平均一包 NT$34）｜奶蛋素",
+          image: "./images/01.jpg",
+          affiliate_url: "https://coupa.ng/csiKI5",
+          secondary_label: "看其他口味",
+          secondary_url: "https://coupa.ng/csiQj4",
+          promo_code: "",
+          promo_discount: "",
+          promo_scope: "",
+          tags: ["零食", "泡芙", "厚奶茶", "奶蛋素", "追劇", "6包組"]
+        },
+        {
+          id: "02",
+          display_id: "#02",
+          name: "春風 抽取衛生紙 雙層 100張 10包 2袋",
+          subtitle: "雙層 100 張｜10 包 × 2 袋｜家庭囤貨首選",
+          image: "./images/02.jpg",
+          affiliate_url: "https://coupa.ng/cslmEh",
+          secondary_label: "衛生紙搜尋",
+          secondary_url: "https://coupa.ng/cslmMs",
+          promo_code: "",
+          promo_discount: "",
+          promo_scope: "",
+          tags: ["衛生紙", "春風", "日用品", "家庭囤貨", "20包", "雙層"]
+        }
+      ]
+    };
+
+    let allItems = [];
+    let toastTimer = null;
+
+    const globalPromoWrap = document.getElementById("globalPromoWrap");
+    const gridEl = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+    const clearBtn = document.getElementById("clearBtn");
+    const resultCountEl = document.getElementById("resultCount");
+    const updatedAtEl = document.getElementById("updatedAt");
+    const disclosureEl = document.getElementById("disclosureText");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    async function copyText(text, btn) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = "已複製 ✓";
+        btn.classList.add("copied");
+        showToast(`已複製優惠碼：${text}`);
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1600);
+      } catch (err) {
+        showToast("複製失敗，請手動選取優惠碼");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderGlobalPromo(globalPromo) {
+      if (!globalPromo || !globalPromo.active || !(globalPromo.code || "").trim()) {
+        globalPromoWrap.classList.remove("visible");
+        globalPromoWrap.innerHTML = "";
+        return;
+      }
+
+      const title = escapeHtml(globalPromo.title || "當期全站通用優惠碼");
+      const code = escapeHtml(globalPromo.code.trim());
+      const discount = escapeHtml(globalPromo.discount_text || "");
+      const note = escapeHtml(globalPromo.note || "");
+
+      globalPromoWrap.innerHTML = `
+        <div class="global-promo-card">
+          <div class="global-promo-main">
+            <div class="global-promo-left">
+              <span class="global-promo-tag">🎁 ${title}</span>
+              ${discount ? `<span class="global-promo-discount">${discount}</span>` : ""}
+            </div>
+            <div class="global-promo-right">
+              <span class="global-promo-code">${code}</span>
+              <button id="globalCopyBtn" class="global-copy-btn" type="button" data-code="${code}">一鍵複製</button>
+            </div>
+          </div>
+          ${note ? `<div class="global-promo-note">${note}</div>` : ""}
+        </div>
+      `;
+      globalPromoWrap.classList.add("visible");
+
+      const copyBtn = document.getElementById("globalCopyBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", () => copyText(copyBtn.dataset.code, copyBtn));
+      }
+    }
+
+    function renderCards(items) {
+      resultCountEl.textContent = `共 ${items.length} 件好物`;
+      if (!items.length) {
+        gridEl.innerHTML = `<div class="empty-state">找不到符合條件的商品，請試試其他編號（例如 01、02）或關鍵字。</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = items.map((item) => {
+        const displayId = escapeHtml(item.display_id || `#${item.id}`);
+        const name = escapeHtml(item.name);
+        const subtitle = escapeHtml(item.subtitle || "");
+        const imgSrc = escapeHtml(item.image || "");
+        const mainUrl = (item.affiliate_url || "").trim();
+        const secUrl = (item.secondary_url || "").trim();
+        const secLabel = escapeHtml(item.secondary_label || "更多商品");
+        const promoCode = (item.promo_code || "").trim();
+        const promoDiscount = escapeHtml(item.promo_discount || "");
+        const promoScope = escapeHtml(item.promo_scope || "本品專屬優惠碼");
+
+        const imgTag = `<img class="thumb-img" src="${imgSrc}" alt="${name}" loading="lazy" />`;
+        const thumbContent = mainUrl
+          ? `<a class="thumb-link" href="${escapeHtml(mainUrl)}" target="_blank" rel="noopener noreferrer sponsored" title="前往酷澎查看 ${name}">${imgTag}</a>`
+          : `<div class="thumb-link">${imgTag}</div>`;
+
+        // 僅在該商品特別填寫專屬優惠碼時顯示於卡片內
+        const promoHtml = promoCode
+          ? `
+            <div class="promo-box">
+              <div class="promo-top">
+                <span class="promo-label">${promoScope}</span>
+                ${promoDiscount ? `<span class="promo-discount">${promoDiscount}</span>` : ""}
+              </div>
+              <div class="promo-row">
+                <span class="promo-code">${escapeHtml(promoCode)}</span>
+                <button class="copy-btn" type="button" data-code="${escapeHtml(promoCode)}">一鍵複製</button>
+              </div>
+            </div>
+          `
+          : "";
+
+        const primaryBtn = mainUrl
+          ? `<a class="btn-primary" href="${escapeHtml(mainUrl)}" target="_blank" rel="noopener noreferrer sponsored">前往酷澎購買 ↗</a>`
+          : `<span class="btn-disabled">連結待補</span>`;
+
+        const secondaryBtn = secUrl
+          ? `<a class="btn-secondary" href="${escapeHtml(secUrl)}" target="_blank" rel="noopener noreferrer sponsored">${secLabel} ↗</a>`
+          : "";
+
+        return `
+          <article class="card">
+            <div class="thumb-wrap">
+              <span class="num-badge">${displayId}</span>
+              ${thumbContent}
+            </div>
+            <div class="card-body">
+              <h2 class="product-name">${name}</h2>
+              ${subtitle ? `<p class="product-sub">${subtitle}</p>` : ""}
+              ${promoHtml}
+              <div class="actions">
+                ${primaryBtn}
+                ${secondaryBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      gridEl.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(btn.dataset.code, btn));
+      });
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      clearBtn.classList.toggle("visible", q.length > 0);
+      if (!q) {
+        renderCards(allItems);
+        return;
+      }
+      const qClean = q.replace(/^#/, "");
+      const filtered = allItems.filter((item) => {
+        const haystack = [
+          item.id,
+          item.display_id,
+          item.name,
+          item.subtitle,
+          item.promo_code,
+          item.promo_discount,
+          ...(item.tags || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(q) || haystack.includes(qClean);
+      });
+      renderCards(filtered);
+    }
+
+    searchInput.addEventListener("input", applyFilter);
+    clearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      applyFilter();
+      searchInput.focus();
+    });
+
+    async function init() {
+      let data = FALLBACK_DATA;
+      try {
+        const resp = await fetch("./picks.json", { cache: "no-store" });
+        if (resp.ok) {
+          data = await resp.json();
+        }
+      } catch (e) {
+        // file:// 本地開啟時自動使用內建備援資料
+      }
+      allItems = Array.isArray(data.items) ? data.items : [];
+      renderGlobalPromo(data.global_promo);
+      if (data.disclosure) {
+        disclosureEl.textContent = data.disclosure;
+      }
+      if (data.updated_at) {
+        updatedAtEl.textContent = `更新日期：${data.updated_at}`;
+      }
+      renderCards(allItems);
+    }
+
+    init();
+  </script>
+</body>
+</html>
