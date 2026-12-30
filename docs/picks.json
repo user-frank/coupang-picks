@@ -1,6 +1,6 @@
 {
   "site_title": "酷澎好物分享",
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "global_promo": {
     "active": true,
     "title": "當期全站通用優惠碼",
@@ -9,6 +9,33 @@
     "note": "全站適用（實際折扣門檻與使用期限依酷澎結帳頁面為準）"
   },
   "disclosure": "本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。",
+  "side_mascots": [
+    {
+      "id": "orange_cat_left_1",
+      "side": "left",
+      "name": "戴墨鏡的橘貓",
+      "image": "./images/stickers/orange_cat/06.png",
+      "url": "https://line.me/S/sticker/39145057",
+      "tooltip": "點我看「戴墨鏡的橘貓」LINE 貼圖 ↗"
+    }
+  ],
+  "stickers": [
+    {
+      "id": "S01",
+      "display_id": "原創貼圖 #01",
+      "name": "戴墨鏡的橘貓 Vol.1 日常篇",
+      "subtitle": "可愛又帶點欠揍感的墨鏡橘貓，聊天必備實用日常貼圖，點圖即可前往 LINE 貼圖小舖！",
+      "badge": "LINE 貼圖熱賣中",
+      "cover": "./images/stickers/orange_cat/06.png",
+      "previews": [
+        "./images/stickers/orange_cat/01.png",
+        "./images/stickers/orange_cat/02.png",
+        "./images/stickers/orange_cat/03.png",
+        "./images/stickers/orange_cat/06.png"
+      ],
+      "store_url": "https://line.me/S/sticker/39145057"
+    }
+  ],
   "items": [
     {
       "id": "01",

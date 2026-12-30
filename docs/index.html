@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>酷澎好物分享</title>
+  <title>酷澎好物分享｜原創 LINE 貼圖</title>
+  <script defer src="https://events.vercount.one/js"></script>
   <style>
     :root {
       --bg: #faf7f2;
@@ -13,6 +14,8 @@
       --border: #eae4dc;
       --primary: #e53935;
       --primary-hover: #c62828;
+      --line-green: #06c755;
+      --line-green-hover: #05a847;
       --accent-bg: #fff8e1;
       --accent-border: #ffd54f;
       --accent-text: #7a4500;
@@ -38,25 +41,28 @@
       flex-direction: column;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
     }
 
+    /* ---------------- 頁首與分頁導覽 ---------------- */
     .header {
       background: linear-gradient(135deg, #fff4e6 0%, #ffffff 55%, #ffecec 100%);
       border-bottom: 1px solid var(--border);
-      padding: 24px 16px 22px;
+      padding: 20px 16px 18px;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       backdrop-filter: blur(8px);
     }
 
     .header-inner {
-      max-width: 1180px;
+      max-width: 1100px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .title-row {
@@ -64,16 +70,69 @@
     }
 
     .site-title {
-      font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+      font-size: clamp(1.5rem, 3.6vw, 2.1rem);
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #1f2328;
     }
 
     .site-subtitle {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-top: 3px;
+      margin-top: 2px;
+    }
+
+    /* 分頁切換（酷澎好物 vs 原創 LINE 貼圖） */
+    .tab-bar {
+      display: inline-flex;
+      background: #f1ece4;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid #e4ddd2;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: #55504a;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      color: #1f2328;
+    }
+
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.09);
+    }
+
+    .tab-btn.active[data-tab="stickers"] {
+      color: #049c42;
+    }
+
+    /* 酷澎專區限定（優惠碼橫幅＋搜尋列） */
+    .shop-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shop-controls.hidden {
+      display: none;
     }
 
     /* 頂部全站通用優惠碼橫幅卡片 */
@@ -91,18 +150,18 @@
       background: linear-gradient(135deg, #fff9e6 0%, #fff1cc 100%);
       border: 1.5px solid #ffca28;
       border-radius: 16px;
-      padding: 12px 16px;
+      padding: 11px 16px;
       box-shadow: 0 6px 18px rgba(230, 126, 34, 0.12);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .global-promo-main {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -142,12 +201,12 @@
 
     .global-promo-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 900;
       color: #b71c1c;
       letter-spacing: 0.06em;
       background: #ffffff;
-      padding: 5px 12px;
+      padding: 4px 12px;
       border-radius: 9px;
       border: 1.5px dashed #ef9a9a;
     }
@@ -156,7 +215,7 @@
       border: none;
       background: #1f2328;
       color: #ffffff;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       padding: 8px 14px;
       border-radius: 9px;
@@ -178,14 +237,14 @@
     }
 
     .global-promo-note {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #7a4f12;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     @media (max-width: 520px) {
       .global-promo-card {
-        padding: 11px 12px;
+        padding: 10px 12px;
       }
       .global-promo-right {
         width: 100%;
@@ -193,7 +252,7 @@
         margin-left: 0;
       }
       .global-promo-code {
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
     }
 
@@ -205,11 +264,11 @@
 
     .search-input {
       width: 100%;
-      padding: 11px 44px 11px 44px;
+      padding: 10px 44px 10px 44px;
       border-radius: 999px;
       border: 1.5px solid #dfd7cc;
       background: #ffffff;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--text);
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -227,7 +286,7 @@
       transform: translateY(-50%);
       color: #8c857b;
       pointer-events: none;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
     }
 
     .clear-btn {
@@ -252,25 +311,62 @@
       display: flex;
     }
 
+    /* ---------------- 主內容區 ---------------- */
     .main {
       flex: 1;
       width: 100%;
-      max-width: 1180px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 20px 14px 48px;
+      padding: 20px 14px 52px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .tab-panel {
+      display: block;
+    }
+
+    .tab-panel.hidden {
+      display: none;
     }
 
     .meta-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
       padding: 0 2px;
     }
 
-    /* 手機 2 欄 / 平板 3 欄 / 桌機 4 欄 */
+    .meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .visit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: #57534e;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .visit-pill strong {
+      color: #c62828;
+      font-weight: 800;
+    }
+
+    /* 酷澎商品卡片牆：手機 2 欄 / 平板 3 欄 / 桌機 4 欄 */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -279,7 +375,7 @@
 
     @media (min-width: 680px) {
       .main {
-        padding: 24px 20px 56px;
+        padding: 24px 20px 60px;
       }
       .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -392,7 +488,6 @@
       line-height: 1.38;
     }
 
-    /* 僅當單一商品特別標註品項／類別專屬優惠碼時顯示 */
     .promo-box {
       background: var(--accent-bg);
       border: 1px dashed var(--accent-border);
@@ -459,10 +554,6 @@
       background: #3a4149;
     }
 
-    .copy-btn:active {
-      transform: scale(0.96);
-    }
-
     .copy-btn.copied {
       background: #1b8a3e;
     }
@@ -523,6 +614,270 @@
       border-radius: 10px;
     }
 
+    /* ---------------- 原創 LINE 貼圖分頁 ---------------- */
+    .sticker-intro {
+      background: linear-gradient(135deg, #edfff4 0%, #ffffff 60%, #fff8e6 100%);
+      border: 1px solid #cdeed9;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .sticker-intro h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #164e2b;
+    }
+
+    .sticker-intro p {
+      font-size: 0.88rem;
+      color: #4d6b57;
+      margin-top: 4px;
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 760px) {
+      .sticker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .sticker-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sticker-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .sticker-hero {
+      position: relative;
+      background: radial-gradient(circle at center, #fff7df 0%, #fffdf8 75%);
+      padding: 20px 16px 14px;
+      text-align: center;
+      border-bottom: 1px solid #f2ede6;
+    }
+
+    .sticker-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--line-green);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sticker-hero-link {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .sticker-hero-img {
+      width: 175px;
+      height: 175px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+      transition: transform 0.25s ease;
+    }
+
+    .sticker-hero-link:hover .sticker-hero-img {
+      transform: scale(1.07) rotate(-2deg);
+    }
+
+    .sticker-preview-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed #efe6d8;
+    }
+
+    .sticker-mini-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      border: 1px solid #f0e8dc;
+      border-radius: 12px;
+      padding: 6px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .sticker-mini-link:hover {
+      transform: translateY(-2px) scale(1.05);
+      border-color: var(--line-green);
+    }
+
+    .sticker-mini-link img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sticker-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .sticker-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sticker-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .btn-line {
+      margin-top: auto;
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--line-green);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-radius: 12px;
+      transition: background 0.18s, transform 0.1s;
+      box-shadow: 0 4px 12px rgba(6, 199, 85, 0.25);
+    }
+
+    .btn-line:hover {
+      background: var(--line-green-hover);
+    }
+
+    /* ---------------- 左右兩側可愛背景貼圖角色 ---------------- */
+    /* 手機／窄螢幕：作為柔和可愛裝飾背景，完全停用點擊與超連結，避免誤觸 */
+    .side-mascot-col {
+      position: fixed;
+      bottom: 72px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .side-mascot-col.left {
+      left: -10px;
+    }
+
+    .side-mascot-col.right {
+      right: -10px;
+    }
+
+    .mascot-item {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      opacity: 0.24;
+      pointer-events: none;
+    }
+
+    .mascot-img {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+    }
+
+    .mascot-tip {
+      display: none;
+    }
+
+    /* 桌機寬螢幕 (>= 1160px)：兩側獨立空間，開啟可點擊超連結與互動動畫 */
+    @media (min-width: 1160px) {
+      .side-mascot-col {
+        bottom: 64px;
+        z-index: 25;
+        pointer-events: auto;
+      }
+
+      .side-mascot-col.left {
+        left: 18px;
+      }
+
+      .side-mascot-col.right {
+        right: 18px;
+      }
+
+      .mascot-item {
+        opacity: 0.96;
+        pointer-events: auto;
+        cursor: pointer;
+        animation: floatGentle 3.6s ease-in-out infinite;
+        transition: transform 0.22s ease;
+      }
+
+      .mascot-item:hover {
+        transform: scale(1.09) translateY(-4px);
+      }
+
+      .mascot-img {
+        width: 132px;
+        height: 132px;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.18));
+      }
+
+      .mascot-tip {
+        display: inline-block;
+        margin-top: 4px;
+        background: rgba(31, 35, 40, 0.92);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        opacity: 0.9;
+        transition: background 0.18s;
+      }
+
+      .mascot-item:hover .mascot-tip {
+        background: var(--line-green);
+      }
+    }
+
+    @keyframes floatGentle {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -540,11 +895,17 @@
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
+      position: relative;
+      z-index: 10;
     }
 
     .footer-inner {
       max-width: 960px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
 
     .toast {
@@ -572,41 +933,76 @@
   </style>
 </head>
 <body>
+  <!-- 左右兩側可愛貼圖背景／桌機可點擊角色看板 -->
+  <aside id="leftMascots" class="side-mascot-col left" aria-label="左側裝飾貼圖"></aside>
+  <aside id="rightMascots" class="side-mascot-col right" aria-label="右側裝飾貼圖"></aside>
+
   <header class="header">
     <div class="header-inner">
       <div class="title-row">
         <h1 class="site-title">酷澎好物分享</h1>
-        <p class="site-subtitle">輸入編號（如 01、02）或商品關鍵字，快速找到酷澎直達連結</p>
+        <p class="site-subtitle">輸入編號（如 01、02）找酷澎連結，或切換查看原創 LINE 貼圖</p>
       </div>
 
-      <!-- 頂部全站通用優惠碼橫幅（由 picks.json 頂層 global_promo 動態渲染） -->
-      <div id="globalPromoWrap" class="global-promo-wrap" aria-live="polite"></div>
+      <!-- 主分頁切換（與酷澎商品清楚區隔） -->
+      <nav class="tab-bar" role="tablist" aria-label="主分類切換">
+        <button id="tabShopBtn" class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="shop">
+          🛒 酷澎好物
+        </button>
+        <button id="tabStickersBtn" class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="stickers">
+          🐱 原創 LINE 貼圖
+        </button>
+      </nav>
 
-      <div class="search-wrap">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="搜尋編號（如 01、02）、商品名稱或關鍵字..."
-          autocomplete="off"
-        />
-        <button id="clearBtn" class="clear-btn" type="button" aria-label="清除搜尋">✕</button>
+      <!-- 酷澎分頁專屬：全站優惠碼橫幅＋搜尋框 -->
+      <div id="shopControls" class="shop-controls">
+        <div id="globalPromoWrap" class="global-promo-wrap" aria-live="polite"></div>
+
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="搜尋編號（如 01、02）、商品名稱或關鍵字..."
+            autocomplete="off"
+          />
+          <button id="clearBtn" class="clear-btn" type="button" aria-label="清除搜尋">✕</button>
+        </div>
       </div>
     </div>
   </header>
 
   <main class="main">
-    <div class="meta-bar">
-      <span id="resultCount">載入商品中...</span>
-      <span id="updatedAt"></span>
+    <!-- 分頁 1：酷澎好物 -->
+    <div id="panelShop" class="tab-panel" role="tabpanel" aria-labelledby="tabShopBtn">
+      <div class="meta-bar">
+        <span id="resultCount">載入商品中...</span>
+        <div class="meta-right">
+          <span id="vercount_container_page_pv" class="visit-pill" style="display:none;">
+            👀 累積瀏覽 <strong id="vercount_value_page_pv">--</strong> 次
+          </span>
+          <span id="updatedAt"></span>
+        </div>
+      </div>
+      <section id="productGrid" class="grid" aria-live="polite"></section>
     </div>
-    <section id="productGrid" class="grid" aria-live="polite"></section>
+
+    <!-- 分頁 2：原創 LINE 貼圖購買專區 -->
+    <div id="panelStickers" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabStickersBtn">
+      <div class="sticker-intro">
+        <h2>🐱 原創 LINE 貼圖專區</h2>
+        <p>喜歡短影音裡的主持人角色嗎？點選下方貼圖預覽或按鈕，即可直接前往 LINE 貼圖小舖收藏！</p>
+      </div>
+      <section id="stickerGrid" class="sticker-grid" aria-live="polite"></section>
+    </div>
   </main>
 
   <footer class="footer">
-    <div class="footer-inner" id="disclosureText">
-      本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。
+    <div class="footer-inner">
+      <div id="disclosureText">
+        本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。
+      </div>
     </div>
   </footer>
 
@@ -616,7 +1012,7 @@
     // 本地直接雙擊 file:// 預覽時的備援資料；部署到 GitHub Pages 時會即時讀取 ./picks.json
     const FALLBACK_DATA = {
       site_title: "酷澎好物分享",
-      updated_at: "2026-12-30",
+      updated_at: "2026-12-31",
       global_promo: {
         active: true,
         title: "當期全站通用優惠碼",
@@ -625,6 +1021,33 @@
         note: "全站適用（實際折扣門檻與使用期限依酷澎結帳頁面為準）"
       },
       disclosure: "本站部分連結為酷澎夥伴分潤連結，點擊購買我可能獲得微薄回饋，不影響您的購買價格。",
+      side_mascots: [
+        {
+          id: "orange_cat_left_1",
+          side: "left",
+          name: "戴墨鏡的橘貓",
+          image: "./images/stickers/orange_cat/06.png",
+          url: "https://line.me/S/sticker/39145057",
+          tooltip: "點我看「戴墨鏡的橘貓」LINE 貼圖 ↗"
+        }
+      ],
+      stickers: [
+        {
+          id: "S01",
+          display_id: "原創貼圖 #01",
+          name: "戴墨鏡的橘貓 Vol.1 日常篇",
+          subtitle: "可愛又帶點欠揍感的墨鏡橘貓，聊天必備實用日常貼圖，點圖即可前往 LINE 貼圖小舖！",
+          badge: "LINE 貼圖熱賣中",
+          cover: "./images/stickers/orange_cat/06.png",
+          previews: [
+            "./images/stickers/orange_cat/01.png",
+            "./images/stickers/orange_cat/02.png",
+            "./images/stickers/orange_cat/03.png",
+            "./images/stickers/orange_cat/06.png"
+          ],
+          store_url: "https://line.me/S/sticker/39145057"
+        }
+      ],
       items: [
         {
           id: "01",
@@ -658,10 +1081,22 @@
     };
 
     let allItems = [];
+    let allStickers = [];
+    let allMascots = [];
     let toastTimer = null;
 
+    const desktopMediaQuery = window.matchMedia("(min-width: 1160px)");
+
+    const leftMascotsEl = document.getElementById("leftMascots");
+    const rightMascotsEl = document.getElementById("rightMascots");
+    const tabShopBtn = document.getElementById("tabShopBtn");
+    const tabStickersBtn = document.getElementById("tabStickersBtn");
+    const shopControlsEl = document.getElementById("shopControls");
+    const panelShopEl = document.getElementById("panelShop");
+    const panelStickersEl = document.getElementById("panelStickers");
     const globalPromoWrap = document.getElementById("globalPromoWrap");
     const gridEl = document.getElementById("productGrid");
+    const stickerGridEl = document.getElementById("stickerGrid");
     const searchInput = document.getElementById("searchInput");
     const clearBtn = document.getElementById("clearBtn");
     const resultCountEl = document.getElementById("resultCount");
@@ -710,6 +1145,68 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(tabName) {
+      const isStickers = tabName === "stickers";
+      tabShopBtn.classList.toggle("active", !isStickers);
+      tabShopBtn.setAttribute("aria-selected", String(!isStickers));
+      tabStickersBtn.classList.toggle("active", isStickers);
+      tabStickersBtn.setAttribute("aria-selected", String(isStickers));
+
+      shopControlsEl.classList.toggle("hidden", isStickers);
+      panelShopEl.classList.toggle("hidden", isStickers);
+      panelStickersEl.classList.toggle("hidden", !isStickers);
+
+      if (isStickers) {
+        if (window.location.hash !== "#stickers") {
+          history.replaceState(null, "", "#stickers");
+        }
+      } else if (window.location.hash === "#stickers") {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    }
+
+    tabShopBtn.addEventListener("click", () => switchTab("shop"));
+    tabStickersBtn.addEventListener("click", () => switchTab("stickers"));
+
+    /* 側邊可愛貼圖角色：PC 版 (>= 1160px) 渲染為超連結 <a>，手機版渲染為純裝飾 <div>（完全無超連結） */
+    function renderSideMascots() {
+      const isDesktop = desktopMediaQuery.matches;
+      const leftList = allMascots.filter((m) => (m.side || "left") === "left");
+      const rightList = allMascots.filter((m) => m.side === "right");
+
+      const buildHtml = (list) =>
+        list.map((m) => {
+          const img = escapeHtml(m.image || "");
+          const name = escapeHtml(m.name || "原創貼圖");
+          const tip = escapeHtml(m.tooltip || name);
+          const url = (m.url || "").trim();
+
+          if (isDesktop && url) {
+            return `
+              <a class="mascot-item" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${tip}">
+                <img class="mascot-img" src="${img}" alt="${name}" />
+                <span class="mascot-tip">${name} ↗</span>
+              </a>
+            `;
+          }
+          // 手機版或未填網址：純可愛背景裝飾，不放超連結
+          return `
+            <div class="mascot-item" aria-hidden="true">
+              <img class="mascot-img" src="${img}" alt="" />
+            </div>
+          `;
+        }).join("");
+
+      leftMascotsEl.innerHTML = buildHtml(leftList);
+      rightMascotsEl.innerHTML = buildHtml(rightList);
+    }
+
+    if (desktopMediaQuery.addEventListener) {
+      desktopMediaQuery.addEventListener("change", renderSideMascots);
+    } else if (desktopMediaQuery.addListener) {
+      desktopMediaQuery.addListener(renderSideMascots);
     }
 
     function renderGlobalPromo(globalPromo) {
@@ -771,7 +1268,6 @@
           ? `<a class="thumb-link" href="${escapeHtml(mainUrl)}" target="_blank" rel="noopener noreferrer sponsored" title="前往酷澎查看 ${name}">${imgTag}</a>`
           : `<div class="thumb-link">${imgTag}</div>`;
 
-        // 僅在該商品特別填寫專屬優惠碼時顯示於卡片內
         const promoHtml = promoCode
           ? `
             <div class="promo-box">
@@ -819,6 +1315,55 @@
       });
     }
 
+    function renderStickers(stickers) {
+      if (!stickers.length) {
+        stickerGridEl.innerHTML = `<div class="empty-state">原創貼圖即將上架，敬請期待！</div>`;
+        return;
+      }
+
+      stickerGridEl.innerHTML = stickers.map((st) => {
+        const name = escapeHtml(st.name);
+        const subtitle = escapeHtml(st.subtitle || "");
+        const badge = escapeHtml(st.badge || "原創 LINE 貼圖");
+        const cover = escapeHtml(st.cover || "");
+        const storeUrl = (st.store_url || "").trim();
+        const previews = Array.isArray(st.previews) ? st.previews : [];
+
+        const heroHtml = storeUrl
+          ? `<a class="sticker-hero-link" href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener noreferrer" title="前往 LINE 貼圖小舖購買 ${name}"><img class="sticker-hero-img" src="${cover}" alt="${name}" /></a>`
+          : `<img class="sticker-hero-img" src="${cover}" alt="${name}" />`;
+
+        const previewHtml = previews.length
+          ? `<div class="sticker-preview-strip">
+              ${previews.map((p, idx) =>
+                storeUrl
+                  ? `<a class="sticker-mini-link" href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener noreferrer" title="點此前往購買 ${name}"><img src="${escapeHtml(p)}" alt="${name} 預覽 ${idx + 1}" loading="lazy" /></a>`
+                  : `<div class="sticker-mini-link"><img src="${escapeHtml(p)}" alt="${name} 預覽 ${idx + 1}" loading="lazy" /></div>`
+              ).join("")}
+            </div>`
+          : "";
+
+        const ctaBtn = storeUrl
+          ? `<a class="btn-line" href="${escapeHtml(storeUrl)}" target="_blank" rel="noopener noreferrer">前往 LINE 貼圖小舖購買 ↗</a>`
+          : `<span class="btn-disabled">即將上架</span>`;
+
+        return `
+          <article class="sticker-card">
+            <div class="sticker-hero">
+              <span class="sticker-badge">${badge}</span>
+              ${heroHtml}
+              ${previewHtml}
+            </div>
+            <div class="sticker-body">
+              <h3 class="sticker-title">${name}</h3>
+              ${subtitle ? `<p class="sticker-desc">${subtitle}</p>` : ""}
+              ${ctaBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
     function applyFilter() {
       const q = searchInput.value.trim().toLowerCase();
       clearBtn.classList.toggle("visible", q.length > 0);
@@ -860,14 +1405,23 @@
         // file:// 本地開啟時自動使用內建備援資料
       }
       allItems = Array.isArray(data.items) ? data.items : [];
+      allStickers = Array.isArray(data.stickers) ? data.stickers : [];
+      allMascots = Array.isArray(data.side_mascots) ? data.side_mascots : [];
+
       renderGlobalPromo(data.global_promo);
+      renderSideMascots();
+      renderCards(allItems);
+      renderStickers(allStickers);
+
       if (data.disclosure) {
         disclosureEl.textContent = data.disclosure;
       }
       if (data.updated_at) {
         updatedAtEl.textContent = `更新日期：${data.updated_at}`;
       }
-      renderCards(allItems);
+      if (window.location.hash === "#stickers") {
+        switchTab("stickers");
+      }
     }
 
     init();
